@@ -1618,7 +1618,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   uiType: 4
   CharacterSheetPanel: {fileID: 789220938483456903}
-  weaponSlot: {fileID: 0}
+  weaponSlot: {fileID: 721207082228777721}
   clothingSlot: {fileID: 0}
 --- !u!223 &1269114214430615173
 Canvas:

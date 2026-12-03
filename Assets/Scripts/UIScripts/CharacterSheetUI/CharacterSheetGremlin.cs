@@ -164,27 +164,4 @@ public class CharacterSheetGremlin : UIReporter
     
 }
 
-public class CharacterSheetData : ScriptableObject
-{
-    // this will just be a Singletopn that keeps track of what the character has equipped
-    private static CharacterSheetData _playerData;
 
-    public static CharacterSheetData PlayerData
-    {
-        get
-        {
-            if (_playerData == null)
-            {
-                _playerData = ScriptableObject.CreateInstance<CharacterSheetData>();
-            }
-
-            return _playerData;
-        }
-
-    }
-
-    public WeaponData equippedWeapon;
-    public ClothingData equippedClothing;
-
-    public bool AddWeaponData;
-}

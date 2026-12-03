@@ -14,7 +14,15 @@ public class WeaponRetrieverSlot : MonoBehaviour, IReceiver
         if(item.itemData.GetType() == typeof(WeaponData))
         {
             // here is where we add the item data
-            //if(CharacterSheetData.PlayerData.AddMeleeWeapon)
+            if (CharacterSheetData.PlayerData.equippedWeapon == null)
+            {
+                CharacterSheetData.PlayerData.equippedWeapon = item.itemData as WeaponData;
+            }
+            else
+            {
+                // here is where we handle swapping the item back
+                //[TODO} handle weapons swapping out of slots and attempting to take previous inventory space of items
+            }
             
         }
         return false;

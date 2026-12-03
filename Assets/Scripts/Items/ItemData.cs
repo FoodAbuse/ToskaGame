@@ -35,6 +35,12 @@ public class ItemData : ScriptableObject
     [SerializeField]
     private Sprite _sprite;
 
+    public interface IHoldable
+    {
+        ItemData ItemData { get; }
+        GameObject HoldablePrefab { get; }
+        
+    }
     public Sprite Sprite
     {
         get

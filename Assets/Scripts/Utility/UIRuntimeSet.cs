@@ -6,4 +6,9 @@ namespace Utility
     
 
     }
+
+    public class ModelPositionSet : RuntimeSet<IModelPosition>
+    {
+        
+    }
 }
