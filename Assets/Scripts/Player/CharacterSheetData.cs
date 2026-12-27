@@ -18,7 +18,7 @@ public class CharacterSheetData : ScriptableObject
             {
                 _playerData = ScriptableObject.CreateInstance<CharacterSheetData>();
             }
-
+            
             return _playerData;
         }
 
@@ -35,11 +35,61 @@ public class CharacterSheetData : ScriptableObject
             return _modelPositionSet;
         }
     }
+    private static GameEvent _updateCharacterUI;
 
-    public WeaponData equippedWeapon;
+    public static GameEvent UpdateCharacterUI   
+    {
+        get
+        {
+            if (_updateCharacterUI == null)
+            {
+                _updateCharacterUI = ScriptableObject.CreateInstance<GameEvent>();
+            }
+            return _updateCharacterUI;
+        }
+    }
+
+    private WeaponData[] _heldWeapons = new WeaponData[2];
+    public WeaponData[] HeldWeapons => _heldWeapons;
+    private enum WepSlots { Slot1, Slot2}
+    private WepSlots equippedSlot = WepSlots.Slot1;
+    public WeaponData equippedWeapon
+    {
+        get
+        {
+            if (equippedSlot == WepSlots.Slot1)
+            {
+                return _heldWeapons[0];
+            }
+            else
+            {
+                return _heldWeapons[1];
+            }
+        }
+        set
+        {
+            if (equippedSlot == WepSlots.Slot1)
+            {
+                _heldWeapons[0] = value;
+            }
+            else
+            {
+                _heldWeapons[1] = value;
+            }
+        } 
+    }
+
     public ClothingData equippedClothing;
 
-    public WeaponData AddWeaponData(WeaponData newWeap)
+    public WeaponData AddWeaponData(WeaponData newWeap, int slotNumber)
+    {
+        // returns the Old weapon data that was equipped if there was one
+        WeaponData oldWeapon = _heldWeapons[slotNumber];
+        _heldWeapons[slotNumber] = newWeap;
+        UpdateEquipment();
+        return oldWeapon;
+    }
+    public WeaponData AddWeaponDataToEquippedWeaponSlot(WeaponData newWeap)
     {
         // returns the Old weapon data that was equipped if there was one
         WeaponData oldWeapon = equippedWeapon;
@@ -61,5 +111,6 @@ public class CharacterSheetData : ScriptableObject
                 slot.CheckItemModel(equippedWeapon);
             }
         }
+        UpdateCharacterUI.Raise();
     }
 }
