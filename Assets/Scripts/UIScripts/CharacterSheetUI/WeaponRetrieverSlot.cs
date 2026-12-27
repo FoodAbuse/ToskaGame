@@ -11,19 +11,14 @@ public class WeaponRetrieverSlot : MonoBehaviour, IReceiver
     private CharacterSheetGremlin owningCharacterSheet;
     public bool Receive(InventoryItem item, ItemGridSpaceInteractable origin)
     {
+        Debug.Log(" A Weapon Retriever slot recieved an item");
         if(item.itemData.GetType() == typeof(WeaponData))
         {
             // here is where we add the item data
-            if (CharacterSheetData.PlayerData.equippedWeapon == null)
-            {
-                CharacterSheetData.PlayerData.equippedWeapon = item.itemData as WeaponData;
-            }
-            else
-            {
-                // here is where we handle swapping the item back
-                //[TODO} handle weapons swapping out of slots and attempting to take previous inventory space of items
-            }
-            
+            WeaponData swappedOutWeapon = 
+                CharacterSheetData.PlayerData.AddWeaponData(item.itemData as WeaponData);
+            return true;
+
         }
         return false;
     }
