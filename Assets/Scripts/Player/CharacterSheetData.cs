@@ -113,4 +113,18 @@ public class CharacterSheetData : ScriptableObject
         }
         UpdateCharacterUI.Raise();
     }
+
+    public void WeaponSwap()
+    {
+        // simple weapon swap
+        if (equippedSlot == WepSlots.Slot1)
+        {
+            equippedSlot = WepSlots.Slot2;
+        }
+        else
+        {
+            equippedSlot = WepSlots.Slot1;
+        }
+        UpdateEquipment();
+    }
 }

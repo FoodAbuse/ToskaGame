@@ -1,22 +1,21 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerInput : MonoBehaviour
 {
-    public PlayerMovement playerMovement;
+    // since I did not know the origin of the original Player Input script and it was no longer being used in anyway
+    // Ive decided to delete it and now Im replacing it with something similar in function
 
-    private void Update()
+    //TODO Move all Inventory/UI keyboard inputs from UIController and other sources to here.
+    //
+    // then it will be easier to set up customizable keyboard controls later
+    void Update()
     {
-        if (playerMovement == null)
-            return;
-
-        Vector2 moveInput = new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical"));
-        bool sprintInput = Input.GetKey(KeyCode.LeftShift);
-        bool jumpInput = Input.GetButtonDown("Jump");
-        bool crouchInput = Input.GetKey(KeyCode.LeftControl);
-
-        playerMovement.SetMoveInput(moveInput);
-        playerMovement.SetSprintInput(sprintInput);
-        playerMovement.SetJumpInput(jumpInput);
-        playerMovement.SetCrouchInput(crouchInput);
+        if (Input.GetKeyDown(KeyCode.Q))
+        {
+            CharacterSheetData.PlayerData.WeaponSwap();
+        }
     }
+    
 }
