@@ -22,6 +22,7 @@ public class WeaponRetrieverSlot : MonoBehaviour, IReceiver
         _CharacterUIUpdateListener.Event = CharacterSheetData.UpdateCharacterUI;
         _CharacterUIUpdateListener.Response.AddListener(UpdateUI);
         _CharacterUIUpdateListener.RegisterToEvent();     
+        UpdateUI();
     }
     public bool Receive(InventoryItem item, ItemGridSpaceInteractable origin)
     {
