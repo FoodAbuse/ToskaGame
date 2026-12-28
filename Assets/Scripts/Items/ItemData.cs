@@ -39,7 +39,10 @@ public class ItemData : ScriptableObject
     {
         ItemData ItemData { get; }
         GameObject HoldablePrefab { get; }
-        
+        public Vector3 HoldPositionOffset { get; }
+        public Vector3 HoldRotationOffset { get; }
+        public Vector3 HoldScaleOffset { get; }
+
     }
     public Sprite Sprite
     {

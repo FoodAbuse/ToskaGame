@@ -24,13 +24,11 @@ public class PlayerHoldingSlot : MonoBehaviour, IModelPosition
 
     private GameObject HeldGameObject;
 
-    public Vector3 OffsetPosition => offsetPosition;
-    public Vector3 OffsetRotation => offsetRotation;
-    public Vector3 OffsetScale => offsetScale;
+    public Vector3 OffsetPosition => _heldItem.HoldPositionOffset;
+    public Vector3 OffsetRotation => _heldItem.HoldRotationOffset;
+    public Vector3 OffsetScale => _heldItem.HoldScaleOffset;
     
-    public Vector3 offsetPosition = new Vector3(0, 0, 0);
-    public Vector3 offsetRotation = new Vector3(0, 0, 0);
-    public Vector3 offsetScale = new Vector3(1, 1, 1);
+
 
     void Start()
     {
@@ -45,7 +43,11 @@ public class PlayerHoldingSlot : MonoBehaviour, IModelPosition
         {
             Destroy(HeldGameObject);
             _heldItem = item;
-            Instantiate(_heldItem.HoldablePrefab, transform);
+            GameObject newObj = Instantiate(_heldItem.HoldablePrefab, transform);
+            newObj.transform.localPosition = OffsetPosition;
+            newObj.transform.localRotation = Quaternion.Euler(OffsetRotation);
+            newObj.transform.localScale = OffsetScale;
+            HeldGameObject = newObj;
         }
     }
     public void OnDisable()
@@ -68,7 +70,7 @@ public interface IModelPosition
     public ItemData.IHoldable HeldItem { get; }
 
     public ModelPositions PositionSlot { get; }
-    Vector3 ModelPlacePosition { get; }
+    //Vector3 PlacePosition { get; }
     Vector3 OffsetPosition { get; }
     Vector3 OffsetRotation { get; }
     Vector3 OffsetScale { get; }

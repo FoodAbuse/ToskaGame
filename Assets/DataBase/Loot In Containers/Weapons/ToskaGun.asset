@@ -16,10 +16,10 @@ MonoBehaviour:
   _sprite: {fileID: 21300000, guid: 9f6b0374fb4c7a14a86d8e0b44c8ffbb, type: 3}
   rarity: 0
   itemType: 2
-  worldItemDefault: {fileID: 0}
+  worldItemDefault: {fileID: 66032571329618027, guid: 12799d63943ecdb4eabc8866a6fbb9df, type: 3}
   _gridPositions:
   - {x: 0, y: 0}
   weaponHeldPrefab: {fileID: 2398140997065466827, guid: b5fd22e02240a7a488802aa5a5a5a30b, type: 3}
-  HoldPositionOffset: {x: 0, y: 0, z: 0}
-  HoldRotationOffset: {x: 0, y: 0, z: 0}
-  HoldScaleOffset: {x: 1, y: 1, z: 1}
+  holdPositionOffset: {x: 0.105, y: 0.042, z: 0.056}
+  holdRotationOffset: {x: 0, y: -30, z: -90}
+  holdScaleOffset: {x: 1, y: 1, z: 1}

@@ -13,7 +13,10 @@ public class WeaponData : ItemData, ItemData.IHoldable
     public ItemData ItemData => this;
     public GameObject HoldablePrefab => weaponHeldPrefab;
     
-    public Vector3 HoldPositionOffset = Vector3.zero;
-    public Vector3 HoldRotationOffset = Vector3.zero;
-    public Vector3 HoldScaleOffset = Vector3.one;
+    public Vector3 HoldPositionOffset => holdPositionOffset;        // properties so this can still meet its contract/interface
+    public Vector3 HoldRotationOffset => holdRotationOffset;
+    public Vector3 HoldScaleOffset => holdScaleOffset;
+    public Vector3 holdPositionOffset = Vector3.zero;
+    public Vector3 holdRotationOffset = Vector3.zero;
+    public Vector3 holdScaleOffset = Vector3.one;
 }
