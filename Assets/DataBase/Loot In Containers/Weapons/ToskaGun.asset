@@ -20,6 +20,7 @@ MonoBehaviour:
   _gridPositions:
   - {x: 0, y: 0}
   weaponHeldPrefab: {fileID: 2398140997065466827, guid: b5fd22e02240a7a488802aa5a5a5a30b, type: 3}
+  overridePrefabTransforms: 1
   holdPositionOffset: {x: 0.105, y: 0.042, z: 0.056}
   holdRotationOffset: {x: 0, y: -30, z: -90}
   holdScaleOffset: {x: 1, y: 1, z: 1}

@@ -22,6 +22,7 @@ MonoBehaviour:
   - {x: 1, y: 0}
   - {x: 2, y: 0}
   weaponHeldPrefab: {fileID: 4718364203922477401, guid: 620435da5547a53488266a5fa8b57351, type: 3}
-  HoldPositionOffset: {x: 0, y: 0, z: 0}
-  HoldRotationOffset: {x: 0, y: 0, z: 0}
-  HoldScaleOffset: {x: 1, y: 1, z: 1}
+  overridePrefabTransforms: 0
+  holdPositionOffset: {x: 0, y: 0, z: 0}
+  holdRotationOffset: {x: 0, y: 0, z: 0}
+  holdScaleOffset: {x: 1, y: 1, z: 1}

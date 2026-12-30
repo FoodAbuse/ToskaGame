@@ -215,7 +215,7 @@ public class MouseFollower : MonoBehaviour // this is the class for making an it
         else
         {
             _spriteChild.SetActive(false); // works for the sprite holder
-            _itemChild.SetActive(true); //turns of the meshrender mesh
+            _itemChild.SetActive(true); //turns on the meshrender mesh
             transform.position = ItemCaster(); // tells the mesh to be at the ITemcast methods returned position (its a spot near the cursor)
         }
 

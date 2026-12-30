@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Grids;
 using UnityEditor;
+using Utility;
 
 [System.Serializable]
 public class InventoryItem
@@ -59,6 +60,14 @@ public class InventoryItem
     public InventoryItem(ItemData itemData)
     {
         this.itemData = itemData;
+    }
+
+    public InventoryItem(ItemData itemData, Vector2 placementPosition, Vector2 scale)
+    {
+        // for creating an Inventory Item that isnt linked to another ui element. 
+        this.itemData = itemData;
+        DraggingScale = ToskaUtilities.GetRectSizeFromGridSpaces(this.itemData.GridPositions.ToArray()) * scale;
+        ScreenPos = placementPosition;
     }
 
     public InventoryItem(string itemName, string description, int quantity = 1)
@@ -155,4 +164,6 @@ public class InventoryItem
         //getting to this point means no pivot was found
         Debug.Log("No Pivot Found!");
     }
+
+
 }

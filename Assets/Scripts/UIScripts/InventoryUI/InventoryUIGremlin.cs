@@ -314,6 +314,7 @@ public class InventoryUIGremlin : UIReporter
         spriteGremlin.ItemPositions = new List<Vector2Int>(itemToDisplay.LocalGridPositions);
         
     }
+    
     // This class handles the reference of the Inventory panel under the canvas.
     // it will probably also handle running all of the script work for resizing and positioning the panel.
     // as such it will be subscribing to the UI Systems runtime set. Yahoo!
